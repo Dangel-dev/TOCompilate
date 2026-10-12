@@ -1,6 +1,7 @@
 #include "../ast/ast.hpp"
 #include "../parser/parser.hpp"
 #include "../semantics/semantic_analyzer.hpp"
+#include <cstdlib>
 #include <fstream>
 #include <iostream>
 #include <string>
@@ -16,7 +17,8 @@ int main(int argc, char* argv[]) {
     for (int i = 1; i < argc; ++i) {
         std::string arg = argv[i];
         if (arg == "--ast-dot" || arg == "--graph-dot" || arg == "--dot") {
-            if (i + 1 < argc && argv[i + 1][0] != '-' && std::string(argv[i + 1]).find(".to") == std::string::npos) {
+            if (i + 1 < argc && argv[i + 1][0] != '-' &&
+                std::string(argv[i + 1]).find(".to") == std::string::npos) {
                 dot_path = argv[++i];
             } else {
                 print_dot = true;
@@ -33,6 +35,11 @@ int main(int argc, char* argv[]) {
         } else {
             source_path = arg;
         }
+    }
+
+    if (source_path.empty()) {
+        std::cerr << "Usage: frontend_cli [options] <source.to>\n";
+        return 1;
     }
 
 #ifdef DEBUG
@@ -60,6 +67,11 @@ int main(int argc, char* argv[]) {
             }
             return 3;
         }
+    if (source_path.empty()) {
+        std::cerr << "Usage: frontend_cli [options] <source.to>\n";
+        return 1;
+    }
+
 #ifdef DEBUG
         std::cout << "Semantic analysis passed.\n";
 #endif
@@ -77,6 +89,11 @@ int main(int argc, char* argv[]) {
         std::ofstream dot_file(dot_path);
         if (dot_file.is_open()) {
             dot_file << to_lang::export_ast_to_dot(parse_res.root);
+    if (source_path.empty()) {
+        std::cerr << "Usage: frontend_cli [options] <source.to>\n";
+        return 1;
+    }
+
 #ifdef DEBUG
             std::cout << "Saved DOT to: " << dot_path << "\n";
 #endif
@@ -98,6 +115,11 @@ int main(int argc, char* argv[]) {
             if (ret != 0) {
                 std::cerr << "Failed to render PNG (is Graphviz 'dot' installed?)\n";
             }
+    if (source_path.empty()) {
+        std::cerr << "Usage: frontend_cli [options] <source.to>\n";
+        return 1;
+    }
+
 #ifdef DEBUG
             else {
                 std::cout << "Rendered PNG to: " << png_path << "\n";
