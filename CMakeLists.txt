@@ -39,3 +39,4 @@ add_subdirectory(hir)
 
 add_subdirectory(lir)
 add_subdirectory(backend)
+add_subdirectory(opt)
