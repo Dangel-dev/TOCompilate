@@ -1,5 +1,6 @@
 add_library(opt_lib STATIC
     local_opt.cpp
+    cfg_opt.cpp
 )
 
 target_include_directories(opt_lib PUBLIC
@@ -18,7 +19,11 @@ target_link_libraries(opt_lib PUBLIC lir_lib hir_lib frontend_lib)
 add_executable(test_opt_local tests/test_opt_local.cpp)
 target_link_libraries(test_opt_local PRIVATE opt_lib)
 
+add_executable(test_opt_cfg tests/test_opt_cfg.cpp)
+target_link_libraries(test_opt_cfg PRIVATE opt_lib)
+
 add_executable(opt_cli src/main.cpp)
 target_link_libraries(opt_cli PRIVATE opt_lib)
 
 add_test(NAME opt_local COMMAND test_opt_local WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})
+add_test(NAME opt_cfg COMMAND test_opt_cfg WORKING_DIRECTORY ${CMAKE_SOURCE_DIR})

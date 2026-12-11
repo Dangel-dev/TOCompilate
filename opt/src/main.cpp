@@ -1,4 +1,5 @@
 #include "../local_opt.hpp"
+#include "../cfg_opt.hpp"
 #include "../../frontend/parser/parser.hpp"
 #include "../../frontend/semantics/semantic_analyzer.hpp"
 #include "../../hir/generator.hpp"
@@ -35,6 +36,9 @@ int main(int argc, char* argv[]) {
             before_count += fn->instructions.size();
         }
 
+        // Конвейер локальных и CFG-оптимизаций
+        to_lang::opt::LocalOptimizer::optimize_unit(lir_unit);
+        to_lang::opt::CFGOptimizer::optimize_unit(lir_unit);
         to_lang::opt::LocalOptimizer::optimize_unit(lir_unit);
 
         size_t after_count = 0;
